@@ -1,5 +1,6 @@
 # Buy by collection listings
 ##  ***complete example***
+- For server-side:
 ```ts
 // init sdk client
 import { BigNumber } from "ethers";
@@ -22,6 +23,54 @@ const configs = {
     port: "7890",
   }),
 };
+// create tradeAggregator client
+const {aggregator, utils} = init(configs);
+
+// Get the listing info of BAYC.
+const baycContract = '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D'; // Replace with your test collection
+
+const collectionResponse = await aggregator.getListingsOfCollection(baycContract);
+
+let orderIds:string[] = [];
+for (const nft of collectionResponse.nfts) {
+  orderIds.push(nft.listing_data?.nft_list[0].order_id as string);
+}
+const buyerAddress = "0x1234567890123456789012345678901234567890";// Replace with buyer address.
+// without safe mode
+const params: AggregateParams = ({
+  buyer_address: buyerAddress,
+  is_safe: false,
+  order_ids: orderIds,
+});
+
+const aggregateResponse = await aggregator.getAggregateInfo(params);
+
+utils?.sendTransaction({
+  from: aggregateResponse.tx_info.from_address,
+  to: aggregateResponse.tx_info.to_address,
+  data: aggregateResponse.tx_info.data,
+  value: BigNumber.from(aggregateResponse.tx_info.value.toString()).toHexString()
+}).on('transaction_hash', (hash)=>{
+  console.log(hash);
+}).on('receipt', (receipt)=>{
+  if (receipt.logs.length) {
+    for (const log of receipt.logs) {
+      // not every log with useful info
+      const decodedLog = utils.decodeLog(log);
+    }
+  }else {
+    console.log('transaction fail for some unknown reason')
+  }
+}).on('error', (error)=>{
+  console.log('transaction fail: ', error);
+});
+```
+- For client-side:
+
+```ts
+// init sdk client
+import { BigNumber } from "ethers";
+import { FilteredNFTsParam, AggregateParams, AggregateResponse, init } from "@nftgo/gotrading";
 
 // client
 
