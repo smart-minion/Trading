@@ -1,8 +1,8 @@
-# GoTrading-js
+# Trading-js
 [![node](https://img.shields.io/badge/node-%3E%3D%2016.14-brightgreen.svg)](https://nodejs.org/en/) [![Discord][discord-image]][discord-url] [![Twitter][twitter-image]][twitter-url]
 
 # Table of Contents
-- [GoTrading-js](#gotrading-js)
+- [Trading-js](#Trading-js)
 - [Table of Contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Key Features](#key-features)
@@ -11,7 +11,7 @@
   - [Requirements](#requirements)
   - [Quickstart](#quickstart)
     - [1. Install the SDK.](#1-install-the-sdk)
-    - [2. Import and init the GoTrading SDK.](#2-import-and-init-the-gotrading-sdk)
+    - [2. Import and init the Trading SDK.](#2-import-and-init-the-Trading-sdk)
     - [3. Fulfill Listings](#3-fulfill-listings)
   - [SDK Core Methods](#sdk-core-methods)
     - [Marketplace](#marketplace)
@@ -33,7 +33,7 @@
 
 <!-- Introduction -->
 
-GoTrading is an open-source development kit that enables you to build your own NFT trading aggregator and marketplace. The SDK provides a comprehensive set of tools and APIs that greatly simplify the development process of a general trading aggregator like Gem.xyz or Blur.io, and allows developers to access real-time order feed and NFT transaction data. With the SDK, you can easily aggregate orders and functionality from mainstream marketplaces such as Opensea, Looksrare, Blur, x2y2, Sudoswap, etc, all in your products and communities.
+Trading is an open-source development kit that enables you to build your own NFT trading aggregator and marketplace. The SDK provides a comprehensive set of tools and APIs that greatly simplify the development process of a general trading aggregator like Gem.xyz or Blur.io, and allows developers to access real-time order feed and NFT transaction data. With the SDK, you can easily aggregate orders and functionality from mainstream marketplaces such as Opensea, Looksrare, Blur, x2y2, Sudoswap, etc, all in your products and communities.
 
 ## Key Features
  - Simple and easy-to-use API
@@ -42,7 +42,7 @@ GoTrading is an open-source development kit that enables you to build your own N
  - Supports Bulk Listing and Bulk Buying
 
 ## Supported Marketplaces
-GoTrading currently aggregates the following marketplaces, and we will continue to add more marketplaces in the future.
+Trading currently aggregates the following marketplaces, and we will continue to add more marketplaces in the future.
 
 | **Marketplace** | **Create Listings** | **Fulfill Listings** | **Create Offers** | **Fulfill Offers** | **Cancel Listings/Offers** | **Protocol**                      |
 | --------------- | ------------------- | -------------------- | ----------------- | ------------------ | -------------------------- | --------------------------------- |
@@ -64,7 +64,7 @@ GoTrading currently aggregates the following marketplaces, and we will continue 
 
 
 ## Supported Chains
-GoTrading currently supports the following chains:
+Trading currently supports the following chains:
 - Ethereum Mainnet
 - Sepolia Testnet ( Comming Soon )
 - Polygon Mainnet ( Comming Soon )
@@ -94,8 +94,8 @@ npm install @nftgo/gotrading
 yarn add @nftgo/gotrading
 ```
 
-### 2. Import and init the GoTrading SDK.
-Instantiate the instance of GoTrading using your etheres provider with API key.
+### 2. Import and init the Trading SDK.
+Instantiate the instance of Trading using your etheres provider with API key.
 ```ts
 import { init, Config } from '@nftgo/gotrading';
 import Web3 from 'web3';
@@ -165,7 +165,7 @@ async function demo() {
 ```
 
 ## SDK Core Methods
-To use the GoTrading SDK, you need to initialize the SDK with your API key. After initialization, you can use the following methods to interact with the GoTrading API.
+To use the Trading SDK, you need to initialize the SDK with your API key. After initialization, you can use the following methods to interact with the Trading API.
 
 ```ts
 import { init, Config } from '@nftgo/gotrading';
@@ -193,7 +193,7 @@ const config: Config = {
   }, // Replace with your wallet info.
 };
 
-const goTrading = init(config);
+const Trading = init(config);
 ```
 
 ### Marketplace
@@ -251,7 +251,7 @@ const req: CreateListingsReq = {
   ],
 };
 
-const response = await goTrading.aggregator.createListings(req);
+const response = await Trading.aggregator.createListings(req);
 
 await response.executeActions({
   onTaskExecuted(task) {
@@ -289,7 +289,7 @@ const req: CreateOffersReq = {
   ],
 };
 
-const response = await goTrading.aggregator.createOffers(req);
+const response = await Trading.aggregator.createOffers(req);
 
 await response.executeActions({
   onTaskExecuted(task) {
@@ -310,7 +310,7 @@ const req: FulfillListingsReq = {
   orderIds,
 };
 
-const response = await goTrading.aggregator.fulfillListings(req);
+const response = await Trading.aggregator.fulfillListings(req);
 
 await response.executeActions({
   onTaskExecuted(task) {
@@ -344,7 +344,7 @@ const req: FulfillOffersReq = {
   ],
 };
 
-const response = await goTrading.aggregator.fulfillOffers(req);
+const response = await Trading.aggregator.fulfillOffers(req);
 
 await response.executeActions({
   onTaskExecuted(task) {
@@ -373,7 +373,7 @@ const cancelOrdersReq: CancelOrdersReq = {
   ],
 };
 
-const response = await goTrading.aggregator.cancelOrders(cancelOrdersReq);
+const response = await Trading.aggregator.cancelOrders(cancelOrdersReq);
 
 await response.executeActions({
   onTaskExecuted(task) {
@@ -395,7 +395,7 @@ const getOrdersByContractReq: GetOrdersByContractReq = {
   orderType: OrderType.Listing,
 };
 
-const { listingDTOs } = await goTrading.orderFetcher.getOrdersByContract(getOrdersByContractReq);
+const { listingDTOs } = await Trading.orderFetcher.getOrdersByContract(getOrdersByContractReq);
 
 // Get offers by contractAddress
 const getOffersByContractReq: GetOrdersByContractReq = {
@@ -403,7 +403,7 @@ const getOffersByContractReq: GetOrdersByContractReq = {
   orderType: OrderType.Offer,
 };
 
-const { offerDTOs } = await goTrading.orderFetcher.getOrdersByContract(getOrdersByContractReq);
+const { offerDTOs } = await Trading.orderFetcher.getOrdersByContract(getOrdersByContractReq);
 
 
 ```
@@ -419,7 +419,7 @@ const getOrdersByNftsReq: GetOrdersByNftsReq = {
   orderType: OrderType.Listing,
 };
 
-const { listingDTOs } = await goTrading.orderFetcher.getOrdersByNFT(getOrdersByNftsReq);
+const { listingDTOs } = await Trading.orderFetcher.getOrdersByNFT(getOrdersByNftsReq);
 
 // Get offers by nft
 const getOffersByNftsReq: GetOrdersByNftsReq = {
@@ -428,7 +428,7 @@ const getOffersByNftsReq: GetOrdersByNftsReq = {
   orderType: OrderType.Offer,
 };
 
-const { offerDTOs } = await goTrading.orderFetcher.getOrdersByNFT(getOffersByNftsReq);
+const { offerDTOs } = await Trading.orderFetcher.getOrdersByNFT(getOffersByNftsReq);
 
 ```
 
@@ -449,7 +449,7 @@ const getOrdersByIdsReq: GetOrdersByIdsReq = {
   ],
 };
 
-const { listingDTOs, offerDTOs } = await goTrading.orderFetcher.getOrdersByIds(getOrdersByIdsReq);
+const { listingDTOs, offerDTOs } = await Trading.orderFetcher.getOrdersByIds(getOrdersByIdsReq);
 
 ```
 
@@ -463,7 +463,7 @@ const getOrdersByMakerReq: GetOrdersByMakerReq = {
   orderType: OrderType.Listing,
 };
 
-const { listingDTOs } = await goTrading.orderFetcher.getOrdersByMaker(getOrdersByMakerReq);
+const { listingDTOs } = await Trading.orderFetcher.getOrdersByMaker(getOrdersByMakerReq);
 
 // Get offers by maker
 const getOffersByMakerReq: GetOrdersByMakerReq = {
@@ -471,7 +471,7 @@ const getOffersByMakerReq: GetOrdersByMakerReq = {
   orderType: OrderType.Offer,
 };
 
-const { offerDTOs } = await goTrading.orderFetcher.getOrdersByMaker(getOffersByMakerReq);
+const { offerDTOs } = await Trading.orderFetcher.getOrdersByMaker(getOffersByMakerReq);
 
 ```
 
